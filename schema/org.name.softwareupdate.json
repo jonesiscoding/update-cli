@@ -1,0 +1,97 @@
+{
+  "title": "SoftwareUpdateEnforcement",
+  "description": "Schema for organization software update enforcement settings",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "links": [
+    {
+      "rel": "Source",
+      "href": "https://github.com/jonesiscoding/update-cli/blob/main/schema/org.name.softwareupdate.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "targetOsVersionRange": {
+      "type": "string",
+      "description": "The operating system version range for the update enforcement",
+      "anyOf": [
+          {
+            "title": "Comparison Range",
+            "pattern": "^(?:\\^|~|<=|<|>=|>)\\s?(?:0|[1-9]\\d*)(?:\\.(?:0|[1-9]\\d*)(?:\\.(?:0|[1-9]\\d*))?)?$"
+          },
+          {
+            "title": "Wildcard Range or Exact Version",
+            "pattern": "^(?:0|[1-9]\\d*)(?:\\.(?:0|[1-9]\\d*|[xX*])(?:\\.(?:0|[1-9]\\d*|[xX*]))?)?$"
+          }
+        ]
+    },
+    "targetHour": {
+      "type": "integer",
+      "title": "Enforcement Hour",
+      "description": "The hour of the day (0-23) when the update enforcement should occur",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "targetMinute": {
+      "type": "integer",
+      "title": "Enforcement Minutes",
+      "description": "The minute of the hour (0-59) when the update enforcement should occur",
+      "minimum": 0,
+      "maximum": 59
+    },
+    "infoUrl": {
+      "type": "string",
+      "title": "Details URL Base",
+      "description": "A URL to a page with more information about the update enforcement"
+    },
+    "notify": {
+      "type": "object",
+      "title": "Notification Period",
+      "description": "The number of days to defer notification of an update",
+      "properties": {
+        "MajorPeriodInDays": {
+          "title": "Major",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "MinorPeriodInDays": {
+          "title": "Minor",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "SystemPeriodInDays": {
+          "title": "System",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        }
+      }
+    },
+   "enforce": {
+      "type": "object",
+      "title": "Enforcement Period",
+      "description": "The number of days to defer the enforcement of an update",
+      "properties": {
+        "MajorPeriodInDays": {
+          "title": "Major",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "MinorPeriodInDays": {
+          "title": "Minor",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "SystemPeriodInDays": {
+          "title": "System",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        }
+      }
+    }
+  }
+}

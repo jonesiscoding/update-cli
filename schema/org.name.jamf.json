@@ -1,0 +1,44 @@
+{
+  "title": "JAMF System Attributes",
+  "description": "Schema for JAMF system attributes such as the device ID and assigned user.",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "links": [
+    {
+      "rel": "Source",
+      "href": "https://github.com/jonesiscoding/update-cli/blob/main/schema/org.name.jamf.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "deviceId": {
+      "type": "string",
+      "default": "$JSSID",
+      "description": "The ID of the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    },
+    "assignedUser": {
+      "type": "string",
+      "default": "$USERNAME",
+      "description": "The username assigned to the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    },
+    "assignedName": {
+      "type": "string",
+      "default": "$FULLNAME",
+      "description": "The full name of the user assigned to the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    },
+    "assignedEmail": {
+      "type": "string",
+      "default": "$EMAIL",
+      "description": "The email of the user assigned to the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    },
+    "assignedBuilding": {
+      "type": "string",
+      "default": "$BUILDING",
+      "description": "The building of the user assigned to the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    },
+    "assignedRoom": {
+      "type": "string",
+      "default": "$ROOM",
+      "description": "The room of the user assigned to the computer in Jamf.  SHOULD BE LEFT AT DEFAULT!"
+    }
+  }
+}
